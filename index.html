@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glorious Control</title><style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{background:#030404;color:#eee;font:16px "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:260px 1fr;min-height:100vh;color-scheme:dark}
+button,input,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f08c50}
+aside{border-right:1px solid #222;padding:28px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}.logo{font-size:32px;font-weight:800;padding:0 18px}.sub{letter-spacing:5px;font-size:12px;color:#999;padding:0 18px 36px}
+nav{display:contents}nav button{text-align:left;padding:14px 18px;border-radius:8px;color:#aaa}nav button.on{background:#24150e;color:#f08c50;font-weight:600}.bottom{margin-top:auto}
+header{display:flex;gap:14px;align-items:center;justify-content:flex-end;padding:14px 48px;border-bottom:1px solid #222}.pill{border:1px solid #333;border-radius:99px;padding:6px 14px;font-size:14px}
+.main{background:#f08c50;color:#111;padding:10px 20px;border-radius:7px;font-weight:600}section{max-width:1380px;padding:40px 48px}h1{font-size:44px;margin-bottom:28px}s{color:#f08c50;text-decoration:none}h2{font-size:23px;margin:32px 0 16px}
+.card{background:#0e0e10;border:1px solid #222;border-radius:12px;padding:22px}.hero{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;overflow:hidden;min-height:340px;padding:40px}.hero h3{font-size:40px}.hero svg{width:100%;max-height:340px}
+.o{color:#f08c50}.m{color:#999}.big{font-size:34px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stat{text-align:left;display:flex;flex-direction:column;gap:26px}.stat b{font-size:38px}small{font-size:17px;color:#999;font-weight:400}em{font-style:normal;font-size:14px;color:#999}i{font-style:normal}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seg button,.ghost,.num{border:1px solid #333;border-radius:8px;padding:10px 18px}.seg button.on{border-color:#f08c50;background:#24150e;color:#f08c50}
+.num{width:110px;cursor:text}input[type=range]{width:100%;accent-color:#f08c50;margin:16px 0}pre{white-space:pre-wrap;font-size:13px;color:#aaa;max-height:340px;overflow:auto}
+.card+.card{margin-top:18px}.grid .card+.card{margin:0}#spark{width:100%;height:110px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px;margin-right:12px;transition:transform .35s cubic-bezier(.3,1.8,.5,1),filter .3s}
+button:hover>.ic,button:hover span>.ic{filter:drop-shadow(0 0 6px #f08c50);transform:scale(1.25)}button:hover .ic-performance{transform:scale(1.25) rotate(20deg)}button:hover .ic-power{transform:scale(1.25) rotate(-25deg)}button:hover .ic-buttons{animation:bob .7s ease infinite}button:hover .ic-help{animation:bob .7s ease}
+@keyframes bob{50%{transform:translateY(-5px) scale(1.15)}}button.card{transition:transform .25s,border-color .25s}button.card:hover{transform:translateY(-4px);border-color:#f08c50}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){body{display:block}aside{position:static;height:auto}.hero{grid-template-columns:1fr}header,section{padding:20px}}
+</style><aside><div class="logo">GLORIOUS</div><div class="sub">CONTROL</div><nav><button data-p="overview"><svg class="ic ic-overview" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg>Overview</button><button data-p="performance"><svg class="ic ic-performance" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg>Performance</button><button data-p="buttons"><svg class="ic ic-buttons" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/></svg>Buttons</button><button data-p="power"><svg class="ic ic-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg>Power &amp; sleep</button><button data-p="profiles"><svg class="ic ic-profiles" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Profiles</button><div class="bottom"></div><button data-p="help"><svg class="ic ic-help" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg>Help &amp; log</button></nav></aside>
+<main><header><span id="msg" class="m" role="status"></span><button class="main" id="connect">Connect mouse</button><span class="pill" id="pill">Not connected</span></header>
+<section id="overview"><p class="m">EVERYTHING IN ONE PLACE</p><h1>Overview<s>.</s></h1>
+<div class="card hero"><div><h3 class="model">Model D 2 Pro 4K/8K</h3><br><p class="m">Light in the hand.<br>Powerful in every move.</p><br><b id="conn">No mouse connected</b></div><svg viewBox="0 0 420 300" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a4a50"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient></defs><g transform="rotate(38 210 150)"><path d="M210 8c58 0 82 42 74 102-6 42 24 72 10 120-20 78-148 78-168 0-14-48 16-78 10-120C128 50 152 8 210 8z" fill="url(#g)"/><path d="M210 8v100M132 104q78 34 156 0" stroke="#050505" stroke-width="3" fill="none"/><rect x="202" y="32" width="16" height="46" rx="8" fill="#050505"/><path d="M130 130l-4 34M126 172l1 32" stroke="#77777d" stroke-width="5" stroke-linecap="round"/></g></svg><div id="weight"><small>ULTRALIGHT</small><div class="big">60 <small>g</small></div></div></div>
+<h2>Status at a glance</h2><div class="grid"><button class="card stat" data-p="power"><span><svg class="ic ic-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg> Battery</span><b><i id="bat">—</i> <small>%</small></b><em id="batN">Connect the mouse for battery data</em></button><button class="card stat" data-p="performance"><span><svg class="ic ic-performance" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg> Sensitivity</span><b><i id="dpi">—</i> <small>DPI</small></b><em id="dpiN">No DPI sent yet</em></button><button class="card stat" data-p="performance"><span><svg class="ic ic-performance" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg> Polling rate</span><b><i id="hz">—</i> <small>Hz</small></b><em id="hzN">No rate sent yet</em></button><button class="card stat" data-p="power"><span><svg class="ic ic-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg> Auto sleep</span><b><i id="sl">—</i> <small>min</small></b><em id="slN">No sleep command sent</em></button></div>
+<h2>Quick access</h2><div class="grid"><button class="card stat" data-p="performance"><span><svg class="ic ic-performance" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg> Adjust DPI ↗</span><em>Stages and active stage</em></button><button class="card stat" data-p="power"><span><svg class="ic ic-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg> Sleep timer ↗</span><em>1–30 minutes</em></button><button class="card stat" data-p="profiles"><span><svg class="ic ic-profiles" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Switch profile ↗</span><em>Three onboard profiles</em></button></div></section>
+<section id="performance" hidden><h1>Performance<s>.</s></h1><div class="card"><b>Polling rate (Hz)</b><p class="m">8000 Hz needs the cable.</p><div class="seg " id="rate"><button data-v="125">125</button><button data-v="250">250</button><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button><button data-v="4000">4000</button><button data-v="8000">8000</button></div></div><div class="card"><b>DPI stages</b><p class="m">Writing replaces the whole stage table of the selected profile. Leave a box empty to use fewer stages.</p><div class="seg" id="stages"><input class="num" type="number" min="100" max="26000" step="50" value="400" aria-label="DPI stage 1"><input class="num" type="number" min="100" max="26000" step="50" value="800" aria-label="DPI stage 2"><input class="num" type="number" min="100" max="26000" step="50" value="1600" aria-label="DPI stage 3"><input class="num" type="number" min="100" max="26000" step="50" value="3200" aria-label="DPI stage 4"><input class="num" type="number" min="100" max="26000" step="50" value="" aria-label="DPI stage 5"><input class="num" type="number" min="100" max="26000" step="50" value="" aria-label="DPI stage 6"></div><label>Active stage <input class="num" id="active" type="number" min="1" max="6" value="2"></label> <button class="main" id="writeDpi">Write DPI to mouse</button></div><div class="card new"><b>Motion Sync</b><p class="m">Glorious advises turning it off at 8000 Hz.</p><div class="seg " id="motion"><button data-v="1">On</button><button data-v="0">Off</button></div></div><div class="card"><b>Debounce: <span class="o" id="dbv">10</span> ms</b><input type="range" id="db" min="4" max="16" step="2" value="10" aria-label="Debounce"><button class="main" id="saveDb">Save debounce</button></div><div class="card new"><b>DPI stage colors</b><p class="m">Writes all stage colors for the selected profile.</p><div class="seg" id="colors"><input type="color" value="#ff0000" aria-label="Stage 1 color"><input type="color" value="#0000ff" aria-label="Stage 2 color"><input type="color" value="#00ff00" aria-label="Stage 3 color"><input type="color" value="#ffff00" aria-label="Stage 4 color"><input type="color" value="#ff00ff" aria-label="Stage 5 color"><input type="color" value="#00ffff" aria-label="Stage 6 color"></div><button class="main" id="writeColors">Write colors</button></div><div class="card old" hidden><b>Lift-off distance</b><div class="seg " id="lod"><button data-v="1">1 mm</button><button data-v="2">2 mm</button></div></div><div class="card new"><b>Lift-off distance</b><p class="m">Not adjustable yet. Glorious CORE sends the same value for 1 mm and 2 mm, so the correct values are unknown.</p></div></section>
+<section id="buttons" hidden><h1>Buttons<s>.</s></h1><div class="card">Button remapping, macros, angle snapping and ripple control are not available. No command for them has been verified for this mouse.</div></section>
+<section id="power" hidden><h1>Power &amp; sleep<s>.</s></h1><div class="card"><b>Automatic sleep after <span class="o big" id="mins">5</span> min</b><input type="range" id="range" min="1" max="30" value="5" aria-label="Sleep minutes"><button class="main" id="save">Save to mouse</button> <button class="ghost" id="test">Test sleep (about 3 min)</button></div><div class="card"><b>Battery history</b> <button class="ghost" id="refresh">Read now</button><svg id="spark" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#f08c50" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
+<section id="profiles" hidden><h1>Profiles<s>.</s></h1><div class="card"><b>Onboard profile</b><p class="m">Selects the profile on the mouse. DPI and polling rate are written to it.</p><div class="seg " id="profile"><button data-v="1">Profile 1</button><button data-v="2">Profile 2</button><button data-v="3">Profile 3</button></div></div></section>
+<section id="help" hidden><h1>Help &amp; log<s>.</s></h1><div class="card">Use Chrome or Edge, and close Glorious CORE first. Choose the mouse or its receiver in the browser dialog. This page cannot run in the background: keep the tab open if you want it to re-send your sleep time after reconnecting.</div><div class="card"><b>Supported</b><p class="m">Model D 2 Pro 4K/8K, Model O 2 Pro 4K/8K, Model O, O-, D and D- Wireless. None has been tested on hardware with this page. Unofficial project, not affiliated with Glorious.</p></div><div class="card"><b>Log</b><pre id="log"></pre></div></section>
+</main><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const M={};
+[['Model D 2 Pro 4K/8K',0x201c,0x2036,0],['Model O 2 Pro 4K/8K',0x201b,0x2035,0],['Model O Wireless',0x2011,0x2022,1],['Model O- Wireless',0x2013,0x2024,1],['Model D Wireless',0x2012,0x2023,1],['Model D- Wireless',0x2014,0x2025,1]]
+  .forEach(([name,cable,rx,classic])=>{M[cable]={name,classic,wired:true};M[rx]={name,classic,wired:false}});
+const info=()=>M[dev?.productId]||{},filters=Object.keys(M).map(p=>({vendorId:0x258a,productId:+p}));
+let dev=null,profile=1,queue=Promise.resolve(),testing=false,active=Date.now();
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const log=t=>$('#log').textContent+=new Date().toLocaleTimeString()+'  '+t+'\n',say=t=>{$('#msg').textContent=t;log(t)};
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+const run=f=>Promise.resolve().then(f).catch(e=>say(e.message));
+// 64-byte body, report id 0: [2]=target [3]=length [4]=bank [5]=register [6..]=data
+function send(bank,reg,len,data=[],read=false){
+  const job=queue.then(async()=>{
+    if(!dev)throw Error('Connect the mouse first.');
+    const b=new Uint8Array(64);b.set([0,0,2,len,bank,reg,...data]);log('TX '+hex(b.slice(0,6+Math.min(len,26))));
+    await dev.sendFeatureReport(0,b);await wait(read?80:120);
+    if(!read)return;
+    const v=await dev.receiveFeatureReport(0),r=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);log('RX '+hex(r.slice(0,10)));return r});
+  queue=job.catch(()=>{});return job}
+const sleep=s=>send(0,7,2,[s>>8,s&255]);
+async function attach(){
+  if(testing)return;
+  const all=(await navigator.hid.getDevices()).filter(d=>d.vendorId==0x258a&&M[d.productId]);
+  const ctl=all.filter(d=>d.collections.some(c=>c.usagePage==0xffff&&c.usage==0&&c.featureReports.length)).sort((a,b)=>M[b.productId].wired-M[a.productId].wired)[0];
+  for(const d of all){if(!d.opened)await d.open();d.oninputreport=onInput}
+  const fresh=ctl&&ctl!==dev;dev=ctl||null;
+  const how=!dev?'No mouse connected':info().wired?'Connected by cable':'Connected via receiver';
+  $('#conn').textContent=how;$('#connect').hidden=!!dev;const x=info(),old=!!x.classic;
+  if(dev){$$('.model').forEach(e=>e.textContent=x.name)}
+  $('#weight').hidden=!!dev&&!x.name.startsWith('Model D 2 Pro');
+  $$('.new').forEach(e=>e.hidden=old);$$('.old').forEach(e=>e.hidden=!old);
+  $$('#rate button').forEach(b=>b.hidden=old&&+b.dataset.v>1000);$$('#stages input').forEach((e,i)=>e.hidden=old&&i>3);$('#pill').textContent=dev?'Connected':'Not connected';
+  if(fresh){const m=load('sleep');if(m){await sleep(m*60);showSleep(m);say('Saved sleep time sent again.')}await battery()}}
+function onInput(e){const d=new Uint8Array(e.data.buffer);if(e.reportId!=4||d[0]!=1)return;$('#dpi').textContent=d[2]<<8|d[3];$('#dpiN').textContent='Stage '+d[1]+', reported by the mouse'}
+async function battery(){
+  const r=await send(0,0x83,2,[],true);
+  if(r[0]!=0xa1||r[5]!=0x83||r[7]>100){$('#batN').textContent='No reading (status 0x'+r[0].toString(16)+')';return}
+  $('#bat').textContent=r[7];$('#batN').textContent=r[6]==1?'Charging':'Not charging';
+  const h=(load('history')||[]).concat(r[7]).slice(-200);store('history',h);draw(h)}
+function draw(h){$('#spark polyline').setAttribute('points',h.map((v,i)=>(i*100/Math.max(1,h.length-1))+','+(100-v)).join(' '))}
+function showSleep(m){$('#sl').textContent=$('#mins').textContent=$('#range').value=m;$('#slN').textContent='Sent to the mouse'}
+function mark(id,v){$$('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+function show(p){$$('section').forEach(s=>s.hidden=s.id!=p);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))}
+$$('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+const ask=()=>run(async()=>{if(!navigator.hid)throw Error('WebHID needs Chrome or Edge.');await navigator.hid.requestDevice({filters});await attach()});
+$('#connect').onclick=ask;
+// The browser requires one click before the first access. Any click will do.
+let asked=false;addEventListener('click',e=>{if(!asked&&!dev&&navigator.hid&&e.target.id!='connect'){asked=true;ask()}},true);
+$('#profile').onclick=e=>run(async()=>{const v=+e.target.dataset.v;if(!v)return;await send(0,5,1,[v]);profile=v;mark('profile',v);say('Profile '+v+' selected.')});
+$('#rate').onclick=e=>run(async()=>{const hz=+e.target.dataset.v;if(!hz)return;if(hz==8000&&!info().wired)throw Error('8000 Hz needs the cable.');
+  if(info().classic){if(hz>1000)throw Error('This mouse supports up to 1000 Hz.');await send(1,0,1,[1000/hz])}else{const c={125:8,250:4,500:2,1000:1,2000:32,4000:64,8000:128};await send(1,10,3,[profile,c[hz],c[Math.min(hz,4000)]])}mark('rate',hz);$('#hz').textContent=hz;$('#hzN').textContent='Sent to the mouse';say('Polling rate sent.')});
+$('#writeDpi').onclick=()=>run(async()=>{const v=$$('#stages input').map(i=>+i.value).filter(Boolean),a=+$('#active').value;
+  if(!v.length||v.some(x=>x<100||x>26000||x%50)||!(a>=1&&a<=v.length))throw Error('Use 100–26000 in steps of 50, and an existing active stage.');
+  const d=[profile,v.length];v.forEach(x=>d.push(x>>8,x&255,x>>8,x&255));if(info().classic){if(v.length>4||v.some(x=>x>19000))throw Error('This mouse: up to 4 stages, max 19000 DPI.');await send(1,1,18,d)}else await send(1,1,d.length,d);await send(1,2,2,[profile,a]);$('#dpi').textContent=v[a-1];$('#dpiN').textContent='Sent to the mouse';say('DPI sent.')});
+$('#motion').onclick=e=>run(async()=>{const v=e.target.dataset.v;if(v===undefined)return;await send(1,9,2,[profile,+v]);mark('motion',v);say('Motion Sync sent.')});
+$('#db').oninput=e=>$('#dbv').textContent=e.target.value;
+$('#saveDb').onclick=()=>run(async()=>{const ms=+$('#db').value;if(info().classic)await send(0,8,1,[profile,ms]);else await send(0,8,7,[profile,ms,0,0,0,0,0]);say('Debounce sent.')});
+$('#writeColors').onclick=()=>run(async()=>{const d=[profile];$$('#colors input').forEach(i=>{const n=parseInt(i.value.slice(1),16);d.push(n>>16,n>>8&255,n&255)});await send(2,1,d.length,d);say('Colors sent.')});
+$('#lod').onclick=e=>run(async()=>{const v=+e.target.dataset.v;if(!v)return;if(!info().classic)throw Error('Not available for this mouse.');await send(1,7,1,[v-1]);mark('lod',v);say('Lift-off distance sent.')});
+$('#range').oninput=e=>$('#mins').textContent=e.target.value;
+$('#save').onclick=()=>run(async()=>{const m=+$('#range').value;await sleep(m*60);store('sleep',m);showSleep(m);say('Sleep time sent.')});
+$('#refresh').onclick=()=>run(battery);
+$('#test').onclick=()=>run(async()=>{
+  if(testing||!dev||!confirm('Use the receiver. Press Enter, then do not touch the mouse until the next message.'))return;
+  testing=true;const back=+$('#range').value,wake=()=>alert('Move the mouse to wake it, then press Enter and leave it still.');
+  const probe=async s=>{await wait(2000);await sleep(s);say('Waiting 75 s with sleep set to '+s+' s…');await wait(75000);return(await send(0,0x83,2,[],true))[0]};
+  try{const a=await probe(30);wake();const b=await probe(600);say(a==0xa4&&b==0xa1?'PASSED: asleep with the short timer, awake with the long one.':'NOT CONFIRMED: status 0x'+a.toString(16)+' and 0x'+b.toString(16))}
+  finally{wake();try{await sleep(back*60);say('Sleep time restored to '+back+' min.')}finally{testing=false}}});
+// Poll only while you are using the page, so polling cannot keep an idle mouse awake.
+addEventListener('pointermove',()=>active=Date.now());
+setInterval(()=>{if(dev&&!testing&&Date.now()-active<20000)run(battery)},120000);
+if(navigator.hid){navigator.hid.onconnect=navigator.hid.ondisconnect=()=>run(attach);run(attach)}
+show('overview');mark('profile',1);draw(load('history')||[]);const m=load('sleep');if(m)$('#range').value=$('#mins').textContent=m;
+</script></html>
