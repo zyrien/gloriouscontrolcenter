@@ -24,15 +24,19 @@ button:hover>.ic,button:hover span>.ic{filter:drop-shadow(0 0 6px #f08c50);trans
 <h2>Quick access</h2><div class="grid"><button class="card stat" data-p="performance"><span><svg class="ic ic-performance" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg> Adjust DPI ↗</span><em>Stages and active stage</em></button><button class="card stat" data-p="power"><span><svg class="ic ic-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg> Sleep timer ↗</span><em>1–30 minutes</em></button><button class="card stat" data-p="profiles"><span><svg class="ic ic-profiles" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Switch profile ↗</span><em>Three onboard profiles</em></button></div></section>
 <section id="performance" hidden><h1>Performance<s>.</s></h1><div class="card"><b>Polling rate (Hz)</b><p class="m">8000 Hz needs the cable.</p><div class="seg " id="rate"><button data-v="125">125</button><button data-v="250">250</button><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button><button data-v="4000">4000</button><button data-v="8000">8000</button></div></div><div class="card"><b>DPI stages</b><p class="m">Writing replaces the whole stage table of the selected profile. Leave a box empty to use fewer stages.</p><div class="seg" id="stages"><input class="num" type="number" min="100" max="26000" step="50" value="400" aria-label="DPI stage 1"><input class="num" type="number" min="100" max="26000" step="50" value="800" aria-label="DPI stage 2"><input class="num" type="number" min="100" max="26000" step="50" value="1600" aria-label="DPI stage 3"><input class="num" type="number" min="100" max="26000" step="50" value="3200" aria-label="DPI stage 4"><input class="num" type="number" min="100" max="26000" step="50" value="" aria-label="DPI stage 5"><input class="num" type="number" min="100" max="26000" step="50" value="" aria-label="DPI stage 6"></div><label>Active stage <input class="num" id="active" type="number" min="1" max="6" value="2"></label> <button class="main" id="writeDpi">Write DPI to mouse</button></div><div class="card new"><b>Motion Sync</b><p class="m">Glorious advises turning it off at 8000 Hz.</p><div class="seg " id="motion"><button data-v="1">On</button><button data-v="0">Off</button></div></div><div class="card"><b>Debounce: <span class="o" id="dbv">10</span> ms</b><input type="range" id="db" min="4" max="16" step="2" value="10" aria-label="Debounce"><button class="main" id="saveDb">Save debounce</button></div><div class="card new"><b>DPI stage colors</b><p class="m">Writes all stage colors for the selected profile.</p><div class="seg" id="colors"><input type="color" value="#ff0000" aria-label="Stage 1 color"><input type="color" value="#0000ff" aria-label="Stage 2 color"><input type="color" value="#00ff00" aria-label="Stage 3 color"><input type="color" value="#ffff00" aria-label="Stage 4 color"><input type="color" value="#ff00ff" aria-label="Stage 5 color"><input type="color" value="#00ffff" aria-label="Stage 6 color"></div><button class="main" id="writeColors">Write colors</button></div><div class="card old" hidden><b>Lift-off distance</b><div class="seg " id="lod"><button data-v="1">1 mm</button><button data-v="2">2 mm</button></div></div><div class="card new"><b>Lift-off distance</b><p class="m">Not adjustable yet. Glorious CORE sends the same value for 1 mm and 2 mm, so the correct values are unknown.</p></div></section>
 <section id="buttons" hidden><h1>Buttons<s>.</s></h1><div class="card">Button remapping, macros, angle snapping and ripple control are not available. No command for them has been verified for this mouse.</div></section>
-<section id="power" hidden><h1>Power &amp; sleep<s>.</s></h1><div class="card"><b>Automatic sleep after <span class="o big" id="mins">5</span> min</b><input type="range" id="range" min="1" max="30" value="5" aria-label="Sleep minutes"><button class="main" id="save">Save to mouse</button> <button class="ghost" id="test">Test sleep (about 3 min)</button></div><div class="card"><b>Battery history</b> <button class="ghost" id="refresh">Read now</button><svg id="spark" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#f08c50" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
-<section id="profiles" hidden><h1>Profiles<s>.</s></h1><div class="card"><b>Onboard profile</b><p class="m">Selects the profile on the mouse. DPI and polling rate are written to it.</p><div class="seg " id="profile"><button data-v="1">Profile 1</button><button data-v="2">Profile 2</button><button data-v="3">Profile 3</button></div></div></section>
-<section id="help" hidden><h1>Help &amp; log<s>.</s></h1><div class="card">Use Chrome or Edge, and close Glorious CORE first. Choose the mouse or its receiver in the browser dialog. This page cannot run in the background: keep the tab open if you want it to re-send your sleep time after reconnecting.</div><div class="card"><b>Supported</b><p class="m">Model D 2 Pro 4K/8K, Model O 2 Pro 4K/8K, Model O, O-, D and D- Wireless. None has been tested on hardware with this page. Unofficial project, not affiliated with Glorious.</p></div><div class="card"><b>Log</b><pre id="log"></pre></div></section>
+<section id="power" hidden><h1>Power &amp; sleep<s>.</s></h1><div class="card" id="pix" hidden>Sleep, battery and profiles have no known command for this mouse.</div><div class="card batt"><b>Automatic sleep after <span class="o big" id="mins">5</span> min</b><input type="range" id="range" min="1" max="30" value="5" aria-label="Sleep minutes"><button class="main" id="save">Save to mouse</button> <button class="ghost" id="test">Test sleep (about 3 min)</button></div><div class="card batt"><b>Battery history</b> <button class="ghost" id="refresh">Read now</button><svg id="spark" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#f08c50" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></section>
+<section id="profiles" hidden><h1>Profiles<s>.</s></h1><div class="card batt"><b>Onboard profile</b><p class="m">Selects the profile on the mouse. DPI and polling rate are written to it.</p><div class="seg " id="profile"><button data-v="1">Profile 1</button><button data-v="2">Profile 2</button><button data-v="3">Profile 3</button></div></div></section>
+<section id="help" hidden><h1>Help &amp; log<s>.</s></h1><div class="card">Use Chrome or Edge, and close Glorious CORE first. Choose the mouse or its receiver in the browser dialog. This page cannot run in the background: keep the tab open if you want it to re-send your sleep time after reconnecting.</div><div class="card"><b>Supported</b><p class="m">4K/8K: D 2 Pro, O 2 Pro. Classic: O, O-, D, D- Wireless, O Pro, Series One Pro, Series 2 Pro, O 2 Pro, D 2 Pro. Model O 2, D 2, D- 2, O 2 Mini, I 2. Not supported: original wired O, O-, D, D-, I, O Eternal, O3, O V2 and wired I 2. Nothing has been tested on hardware with this page. Unofficial project, not affiliated with Glorious.</p></div><div class="card"><b>Log</b><pre id="log"></pre></div></section>
 </main><script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const M={};
-[['Model D 2 Pro 4K/8K',0x201c,0x2036,0],['Model O 2 Pro 4K/8K',0x201b,0x2035,0],['Model O Wireless',0x2011,0x2022,1],['Model O- Wireless',0x2013,0x2024,1],['Model D Wireless',0x2012,0x2023,1],['Model D- Wireless',0x2014,0x2025,1]]
-  .forEach(([name,cable,rx,classic])=>{M[cable]={name,classic,wired:true};M[rx]={name,classic,wired:false}});
-const info=()=>M[dev?.productId]||{},filters=Object.keys(M).map(p=>({vendorId:0x258a,productId:+p}));
+// [name, cable id, receiver id, family: 0 = 4K/8K, 1 = classic, 2 = Model O 2 / I 2]
+[['Model D 2 Pro 4K/8K',0x201c,0x2036,0],['Model O 2 Pro 4K/8K',0x201b,0x2035,0],['Model O Wireless',0x2011,0x2022,1],['Model O- Wireless',0x2013,0x2024,1],['Model D Wireless',0x2012,0x2023,1],['Model D- Wireless',0x2014,0x2025,1],
+ ['Model O Pro',0x2015,0x2027,1],['Series One Pro',0x2018,0x2031,1],['Model O 2 Pro',0x2019,0x2033,1],['Model D 2 Pro',0x201a,0x2034,1],['Series 2 Pro',0x201d,0x2039,1],
+ ['Model O 2',0x822a,0x822d,2],['Model D 2',0x824a,0x824d,2],['Model D 2 Wired',0x825a,0,2],['Model D- 2 Wired',0x832a,0,2],['Model O 2 Mini',0x826a,0x826d,2],['Model O 2 Mini Wired',0x827a,0,2],['Model I 2',0,0x821d,2]]
+  .forEach(([name,cable,rx,fam])=>{const vid=fam==2?0x093a:0x258a;if(cable)M[cable]={name,fam,vid,classic:fam==1,wired:true};if(rx)M[rx]={name,fam,vid,classic:fam==1,wired:false}});
+const info=()=>M[dev?.productId]||{},filters=Object.keys(M).map(p=>({vendorId:M[p].vid,productId:+p}));
+const has3=c=>(c.usagePage==0xff00&&c.featureReports.some(r=>r.reportId==3))||(c.children||[]).some(has3);
 let dev=null,profile=1,queue=Promise.resolve(),testing=false,active=Date.now();
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const log=t=>$('#log').textContent+=new Date().toLocaleTimeString()+'  '+t+'\n',say=t=>{$('#msg').textContent=t;log(t)};
@@ -48,19 +52,35 @@ function send(bank,reg,len,data=[],read=false){
     const v=await dev.receiveFeatureReport(0),r=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);log('RX '+hex(r.slice(0,10)));return r});
   queue=job.catch(()=>{});return job}
 const sleep=s=>send(0,7,2,[s>>8,s&255]);
+let warned=false,lod=1,rate=1000;
+async function pushPix(){
+  if(!dev)throw Error('Connect the mouse first.');
+  if(info().fam==2)return pushPix();
+  const v=$$('#stages input').map(i=>+i.value).filter(Boolean),a=+$('#active').value;
+  if(v.length<4||v.some(x=>x<100||x>26000||x%50)||!(a>=1&&a<=v.length))throw Error('This mouse needs 4–6 stages, 100–26000 in steps of 50.');
+  if(!warned&&!confirm('This writes DPI, colors, lift-off, debounce and polling rate together, using the values on this page. Continue?'))return false;
+  warned=true;
+  const f=[0,1,2,3].map(i=>{const b=new Uint8Array(64);b.set([3,4,251,i,1]);return b});
+  f[0].set([a-1,v.length,lod,+$('#db').value,{125:2,250:3,500:4,1000:1}[rate]],5);
+  const colors=$$('#colors input');
+  [[0,11],[1,5],[1,10],[2,5],[2,10],[3,5]].forEach(([n,o],i)=>{const d=(v[i]||0)/50,c=v[i]?parseInt(colors[i].value.slice(1),16):0;f[n].set([d&255,d>>8,c>>16,c>>8&255,c&255],o)});
+  for(const b of f){log('TX '+hex(b.slice(0,16)));await dev.sendFeatureReport(3,b.slice(1));await wait(60)}
+  say('All settings sent.');return true}
 async function attach(){
   if(testing)return;
-  const all=(await navigator.hid.getDevices()).filter(d=>d.vendorId==0x258a&&M[d.productId]);
-  const ctl=all.filter(d=>d.collections.some(c=>c.usagePage==0xffff&&c.usage==0&&c.featureReports.length)).sort((a,b)=>M[b.productId].wired-M[a.productId].wired)[0];
+  const all=(await navigator.hid.getDevices()).filter(d=>M[d.productId]?.vid==d.vendorId);
+  const ctl=all.filter(d=>M[d.productId].fam==2?d.collections.some(has3):d.collections.some(c=>c.usagePage==0xffff&&c.usage==0&&c.featureReports.length)).sort((a,b)=>M[b.productId].wired-M[a.productId].wired)[0];
   for(const d of all){if(!d.opened)await d.open();d.oninputreport=onInput}
   const fresh=ctl&&ctl!==dev;dev=ctl||null;
   const how=!dev?'No mouse connected':info().wired?'Connected by cable':'Connected via receiver';
   $('#conn').textContent=how;$('#connect').hidden=!!dev;const x=info(),old=!!x.classic;
   if(dev){$$('.model').forEach(e=>e.textContent=x.name)}
   $('#weight').hidden=!!dev&&!x.name.startsWith('Model D 2 Pro');
-  $$('.new').forEach(e=>e.hidden=old);$$('.old').forEach(e=>e.hidden=!old);
-  $$('#rate button').forEach(b=>b.hidden=old&&+b.dataset.v>1000);$$('#stages input').forEach((e,i)=>e.hidden=old&&i>3);$('#pill').textContent=dev?'Connected':'Not connected';
-  if(fresh){const m=load('sleep');if(m){await sleep(m*60);showSleep(m);say('Saved sleep time sent again.')}await battery()}}
+  const pix=x.fam==2,other=old||pix;
+  $$('.new').forEach(e=>e.hidden=other);$$('.old').forEach(e=>e.hidden=!other);$('#colors').closest('.card').hidden=old;
+  $$('.batt').forEach(e=>e.hidden=pix);$('#pix').hidden=!pix;
+  $$('#rate button').forEach(b=>b.hidden=other&&+b.dataset.v>1000);$$('#stages input').forEach((e,i)=>e.hidden=old&&i>3);$('#pill').textContent=dev?'Connected':'Not connected';
+  if(fresh){const m=load('sleep');if(m&&!pix){await sleep(m*60);showSleep(m);say('Saved sleep time sent again.')}if(!pix)await battery()}}
 function onInput(e){const d=new Uint8Array(e.data.buffer);if(e.reportId!=4||d[0]!=1)return;$('#dpi').textContent=d[2]<<8|d[3];$('#dpiN').textContent='Stage '+d[1]+', reported by the mouse'}
 async function battery(){
   const r=await send(0,0x83,2,[],true);
@@ -77,16 +97,16 @@ $('#connect').onclick=ask;
 // The browser requires one click before the first access. Any click will do.
 let asked=false;addEventListener('click',e=>{if(!asked&&!dev&&navigator.hid&&e.target.id!='connect'){asked=true;ask()}},true);
 $('#profile').onclick=e=>run(async()=>{const v=+e.target.dataset.v;if(!v)return;await send(0,5,1,[v]);profile=v;mark('profile',v);say('Profile '+v+' selected.')});
-$('#rate').onclick=e=>run(async()=>{const hz=+e.target.dataset.v;if(!hz)return;if(hz==8000&&!info().wired)throw Error('8000 Hz needs the cable.');
+$('#rate').onclick=e=>run(async()=>{const hz=+e.target.dataset.v;if(!hz)return;if(info().fam==2){rate=hz;if(await pushPix()){mark('rate',hz);$('#hz').textContent=hz}return}if(hz==8000&&!info().wired)throw Error('8000 Hz needs the cable.');
   if(info().classic){if(hz>1000)throw Error('This mouse supports up to 1000 Hz.');await send(1,0,1,[1000/hz])}else{const c={125:8,250:4,500:2,1000:1,2000:32,4000:64,8000:128};await send(1,10,3,[profile,c[hz],c[Math.min(hz,4000)]])}mark('rate',hz);$('#hz').textContent=hz;$('#hzN').textContent='Sent to the mouse';say('Polling rate sent.')});
 $('#writeDpi').onclick=()=>run(async()=>{const v=$$('#stages input').map(i=>+i.value).filter(Boolean),a=+$('#active').value;
   if(!v.length||v.some(x=>x<100||x>26000||x%50)||!(a>=1&&a<=v.length))throw Error('Use 100–26000 in steps of 50, and an existing active stage.');
   const d=[profile,v.length];v.forEach(x=>d.push(x>>8,x&255,x>>8,x&255));if(info().classic){if(v.length>4||v.some(x=>x>19000))throw Error('This mouse: up to 4 stages, max 19000 DPI.');await send(1,1,18,d)}else await send(1,1,d.length,d);await send(1,2,2,[profile,a]);$('#dpi').textContent=v[a-1];$('#dpiN').textContent='Sent to the mouse';say('DPI sent.')});
 $('#motion').onclick=e=>run(async()=>{const v=e.target.dataset.v;if(v===undefined)return;await send(1,9,2,[profile,+v]);mark('motion',v);say('Motion Sync sent.')});
 $('#db').oninput=e=>$('#dbv').textContent=e.target.value;
-$('#saveDb').onclick=()=>run(async()=>{const ms=+$('#db').value;if(info().classic)await send(0,8,1,[profile,ms]);else await send(0,8,7,[profile,ms,0,0,0,0,0]);say('Debounce sent.')});
-$('#writeColors').onclick=()=>run(async()=>{const d=[profile];$$('#colors input').forEach(i=>{const n=parseInt(i.value.slice(1),16);d.push(n>>16,n>>8&255,n&255)});await send(2,1,d.length,d);say('Colors sent.')});
-$('#lod').onclick=e=>run(async()=>{const v=+e.target.dataset.v;if(!v)return;if(!info().classic)throw Error('Not available for this mouse.');await send(1,7,1,[v-1]);mark('lod',v);say('Lift-off distance sent.')});
+$('#saveDb').onclick=()=>run(async()=>{if(info().fam==2)return pushPix();const ms=+$('#db').value;if(info().classic)await send(0,8,1,[profile,ms]);else await send(0,8,7,[profile,ms,0,0,0,0,0]);say('Debounce sent.')});
+$('#writeColors').onclick=()=>run(async()=>{if(info().fam==2)return pushPix();const d=[profile];$$('#colors input').forEach(i=>{const n=parseInt(i.value.slice(1),16);d.push(n>>16,n>>8&255,n&255)});await send(2,1,d.length,d);say('Colors sent.')});
+$('#lod').onclick=e=>run(async()=>{const v=+e.target.dataset.v;if(!v)return;if(info().fam==2){lod=v;if(await pushPix())mark('lod',v);return}if(!info().classic)throw Error('Not available for this mouse.');await send(1,7,1,[v-1]);mark('lod',v);say('Lift-off distance sent.')});
 $('#range').oninput=e=>$('#mins').textContent=e.target.value;
 $('#save').onclick=()=>run(async()=>{const m=+$('#range').value;await sleep(m*60);store('sleep',m);showSleep(m);say('Sleep time sent.')});
 $('#refresh').onclick=()=>run(battery);
@@ -98,7 +118,7 @@ $('#test').onclick=()=>run(async()=>{
   finally{wake();try{await sleep(back*60);say('Sleep time restored to '+back+' min.')}finally{testing=false}}});
 // Poll only while you are using the page, so polling cannot keep an idle mouse awake.
 addEventListener('pointermove',()=>active=Date.now());
-setInterval(()=>{if(dev&&!testing&&Date.now()-active<20000)run(battery)},120000);
+setInterval(()=>{if(dev&&info().fam!=2&&!testing&&Date.now()-active<20000)run(battery)},120000);
 if(navigator.hid){navigator.hid.onconnect=navigator.hid.ondisconnect=()=>run(attach);run(attach)}
 show('overview');mark('profile',1);draw(load('history')||[]);const m=load('sleep');if(m)$('#range').value=$('#mins').textContent=m;
 </script></html>
