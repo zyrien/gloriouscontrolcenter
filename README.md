@@ -3,6 +3,8 @@
 An unofficial, browser-based control panel for Glorious mice. It talks to the
 mouse directly over WebHID, so there is nothing to install.
 
+**Live site:** https://gloriouscontrolcenter.vercel.app/
+
 ## Features
 - DPI stages and polling rate
 - Sleep timer, battery status and onboard profiles (selected models)
